@@ -6,7 +6,13 @@
 
 **Verification:** Deterministic compliance-rule tests, Prisma generation and TypeScript checks.
 
-**Demo scope:** Local full-stack demo requires the documented database and service setup; no screenshot is claimed yet. 
+**Demo scope:** Local full-stack demo requires the documented database and service setup. This is an independent student hackathon prototype, not an official government service. 
+
+### Application screenshot
+
+![Legal Metrology prototype sign-in screen](docs/screenshots/legal-metrology.jpg)
+
+Actual browser capture from [this successful CI run](https://github.com/HARSHKDH/AI-Packaging-Status-Detector-/actions/runs/52137741472), cropped to omit the development-only demo credential panel. This screenshot shows the sign-in UI, not a live inspection.
 
 ### Reproduce locally
 
