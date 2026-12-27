@@ -120,6 +120,21 @@ order the problem statement gives them so it can be read side by side.
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    A[Officer web interface] --> B[Next.js API]
+    B --> C[(PostgreSQL / Prisma)]
+    B --> D[Redis / BullMQ]
+    D --> E[Scan worker]
+    E --> F[Extract declarations]
+    F --> G[Deterministic rules]
+    G --> H[Findings and PDF report]
+    H --> C
+```
+
+The diagram summarizes the documented scan workflow; reports remain screening records for human verification, not legal determinations.
+
+
 One Next.js codebase, two processes.
 
 ```
