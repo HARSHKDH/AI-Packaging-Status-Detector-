@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   rules:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -29,3 +29,16 @@ jobs:
       - name: Check TypeScript
         working-directory: .
         run: npm run typecheck
+      - name: Capture actual sign-in screen
+        run: |
+          cp .env.example .env
+          npm run dev -- --hostname 127.0.0.1 --port 3000 > /tmp/legal-preview.log 2>&1 &
+          for i in $(seq 1 60); do curl --fail --silent http://127.0.0.1:3000/login >/dev/null && break; sleep 2; done
+          curl --fail --silent http://127.0.0.1:3000/login >/dev/null
+          npx --yes playwright@1.57.0 install --with-deps chromium
+          npx --yes playwright@1.57.0 screenshot --viewport-size="1440,900" --wait-for-timeout=2500 http://127.0.0.1:3000/login "$RUNNER_TEMP/legal-metrology.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legal-metrology-screenshot
+          path: ${{ runner.temp }}/legal-metrology.png
+          if-no-files-found: error
