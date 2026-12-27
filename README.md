@@ -1,5 +1,25 @@
 # Legal Metrology Packaged Commodities Compliance Checker
 
+## Quick review
+
+[![CI](https://github.com/HARSHKDH/AI-Packaging-Status-Detector-/actions/workflows/ci.yml/badge.svg)](https://github.com/HARSHKDH/AI-Packaging-Status-Detector-/actions/workflows/ci.yml) · [Workflow results and preview artifacts](https://github.com/HARSHKDH/AI-Packaging-Status-Detector-/actions/workflows/ci.yml) · [Author portfolio](https://harshkdh.github.io/)
+
+**Verification:** Deterministic compliance-rule tests, Prisma generation and TypeScript checks.
+
+**Demo scope:** Local full-stack demo requires the documented database and service setup; no screenshot is claimed yet. 
+
+### Reproduce locally
+
+Requirements: Node.js 22. Run from the repository root; see the detailed setup below for environment variables and backend configuration.
+
+```bash
+npm ci
+npm run prisma:generate
+npm test
+npm run typecheck
+```
+
+
 **Smart India Hackathon — problem statement 26034**
 
 Field software for Legal Metrology Officers. An officer photographs the declaration
